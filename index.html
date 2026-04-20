@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>술자리 밸런스게임</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-beer"></i> 술자리 밸런스게임</h1>
+            <p class="subtitle">두 가지 선택지 중 하나를 고르세요! 분위기를 살리는 재미있는 질문들</p>
+        </header>
+
+        <main>
+            <div class="game-area" id="gameArea">
+                <div class="start-screen" id="startScreen">
+                    <div class="start-content">
+                        <div class="emoji">🎮</div>
+                        <h2>밸런스게임 시작하기</h2>
+                        <p>총 50개의 재미있는 질문이 준비되어 있습니다.<br>시작 버튼을 누르면 랜덤으로 질문이 나옵니다.</p>
+                        <button class="btn-start" id="startBtn">
+                            <i class="fas fa-play"></i> 게임 시작
+                        </button>
+                        <div class="stats">
+                            <div class="stat">
+                                <i class="fas fa-question-circle"></i>
+                                <span>남은 질문: <span id="remainingCount">50</span>개</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-history"></i>
+                                <span>플레이한 질문: <span id="playedCount">0</span>개</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-screen hidden" id="questionScreen">
+                    <div class="question-header">
+                        <div class="question-number">
+                            질문 <span id="currentQuestionNum">1</span>/50
+                        </div>
+                        <div class="question-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-content">
+                        <h3 id="questionText">질문이 여기에 표시됩니다</h3>
+                        <div class="choices">
+                            <div class="choice choice-left" id="choiceLeft">
+                                <div class="choice-content">
+                                    <div class="choice-emoji" id="leftEmoji">🤔</div>
+                                    <div class="choice-text" id="leftChoice">선택지 A</div>
+                                </div>
+                                <div class="choice-selector">
+                                    <div class="selector-circle"></div>
+                                </div>
+                            </div>
+
+                            <div class="vs">VS</div>
+
+                            <div class="choice choice-right" id="choiceRight">
+                                <div class="choice-content">
+                                    <div class="choice-emoji" id="rightEmoji">🤔</div>
+                                    <div class="choice-text" id="rightChoice">선택지 B</div>
+                                </div>
+                                <div class="choice-selector">
+                                    <div class="selector-circle"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="selected-choice hidden" id="selectedChoice">
+                            <div class="selected-content">
+                                <div class="selected-emoji" id="selectedEmoji">✅</div>
+                                <div class="selected-text">
+                                    <strong>선택한 항목:</strong> <span id="selectedText"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-next hidden" id="nextBtn">
+                                <i class="fas fa-forward"></i> 다음 질문
+                            </button>
+                            <button class="btn-restart" id="restartBtn">
+                                <i class="fas fa-redo"></i> 다시 시작
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn-control btn-reset" id="resetBtn">
+                    <i class="fas fa-undo"></i> 게임 초기화
+                </button>
+                <button class="btn-control btn-info" id="infoBtn">
+                    <i class="fas fa-info-circle"></i> 게임 정보
+                </button>
+            </div>
+
+            <div class="instructions">
+                <h3><i class="fas fa-gamepad"></i> 게임 방법</h3>
+                <ul>
+                    <li><strong>시작하기:</strong> "게임 시작" 버튼을 누르세요</li>
+                    <li><strong>선택하기:</strong> 파란색 또는 빨간색 선택지를 터치하세요</li>
+                    <li><strong>다음 질문:</strong> "다음 질문" 버튼으로 계속 진행</li>
+                    <li><strong>초기화:</strong> "게임 초기화" 버튼으로 처음부터 다시 시작</li>
+                </ul>
+                <p class="note">※ 질문은 중복되지 않으며, 모든 질문을 다 풀면 처음부터 다시 시작됩니다.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>질문 출처: <a href="https://yaps.tistory.com/89" target="_blank">yaps.tistory.com/89</a></p>
+            <p>© 2026 술자리 밸런스게임 | GitHub Pages 배포</p>
+        </footer>
+    </div>
+
+    <!-- 정보 모달 -->
+    <div class="modal hidden" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle"></i> 게임 정보</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>이 게임은 술자리에서 분위기를 살리기 위한 밸런스게임입니다.</p>
+                <h4>기능 설명:</h4>
+                <ul>
+                    <li><strong>랜덤 질문:</strong> 50개의 질문 중 랜덤으로 표시됩니다</li>
+                    <li><strong>중복 방지:</strong> 같은 질문이 두 번 나오지 않습니다</li>
+                    <li><strong>색상 구분:</strong> 선택지는 파란색과 빨간색으로 표시됩니다</li>
+                    <li><strong>진행 상황:</strong> 상단의 진행 바로 확인 가능합니다</li>
+                    <li><strong>초기화 기능:</strong> 언제든지 처음부터 다시 시작할 수 있습니다</li>
+                </ul>
+                <p>모바일과 데스크톱 모두에서 잘 작동하도록 제작되었습니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
